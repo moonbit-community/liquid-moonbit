@@ -1,6 +1,7 @@
 /// Core data structures for Liquid values
 
 ///|
+#derive(ToJson)
 pub enum LiquidValue {
   String(String)
   Number(Double)
@@ -9,7 +10,7 @@ pub enum LiquidValue {
   Array(Array[LiquidValue])
   Object(Map[String, LiquidValue])
   Null
-} derive(ToJson)
+}
 
 ///|
 pub extend LiquidValue with ToJson::{to_json}

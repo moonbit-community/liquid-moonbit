@@ -4,6 +4,7 @@ package "moonbit-community/liquid/engine"
 import {
   "moonbit-community/liquid/value",
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -14,16 +15,17 @@ pub fn compile(String) -> Result[Template, Array[Diagnostic]]
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub struct Diagnostic {
   phase : String
   code : String
   message : String
-  offset : Int?
+  offset : Int32?
   template : String?
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn Diagnostic::equal(Self, Self) -> Bool
 pub fn Diagnostic::not_equal(Self, Self) -> Bool
-pub fn Diagnostic::to_json(Self) -> Json
+pub fn Diagnostic::to_json(Self) -> @json.Json
 pub fn Diagnostic::to_repr(Self) -> @debug.Repr
 
 type LiquidContext
