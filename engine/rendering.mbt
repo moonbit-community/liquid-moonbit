@@ -1,9 +1,10 @@
 ///|
+#derive(Eq)
 priv enum RenderFlow {
   Next
   Break
   Continue
-} derive(Eq)
+}
 
 ///|
 priv struct RenderState {

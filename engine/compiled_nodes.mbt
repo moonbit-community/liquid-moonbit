@@ -7,7 +7,7 @@ priv enum RenderNode {
     Condition,
     Array[RenderNode],
     Array[(Condition, Array[RenderNode])],
-    Array[RenderNode]?
+    Array[RenderNode]?,
   )
   Unless(Condition, Array[RenderNode])
   Case(Expr, Array[(Expr, Array[RenderNode])], Array[RenderNode]?)

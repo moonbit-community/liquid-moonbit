@@ -1,13 +1,14 @@
 ///|
 /// A machine-readable parse or render failure. Offsets use UTF-16 code units.
 /// Runtime failures without a source span have offset=None.
+#derive(Debug, Eq, ToJson)
 pub struct Diagnostic {
   phase : String
   code : String
   message : String
   offset : Int32?
   template : String?
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 fn parse_diagnostic(

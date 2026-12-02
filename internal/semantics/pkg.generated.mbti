@@ -14,7 +14,7 @@ pub fn numeric_parts(@value.LiquidValue) -> (Double, Bool)?
 
 pub fn numeric_result(Double, Bool) -> @value.LiquidValue
 
-pub fn parse_integer(String) -> Int?
+pub fn parse_integer(String) -> Int32?
 
 pub fn parse_number(String) -> Double?
 
